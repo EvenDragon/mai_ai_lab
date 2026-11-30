@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffefa">
+  <title>Без Фальши</title>
+  <link rel="icon" href="brand-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="engine.js"></script>
+  <script defer src="piano-samples.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand"><img src="brand-icon.png" width="46" height="46" alt=""><div><h1>Без Фальши</h1></div></div>
+    <div class="header-actions">
+      <button id="open-stats" type="button" class="icon-button" aria-label="Статистика" title="Статистика"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 15h4v7H2zm6-3h4v10H8zm6-3h4v13h-4zm6-3h3v16h-3z"/><path d="M2 10Q13 8 20 2m-4 .5 4.5-.8-.9 4.4"/></svg></button>
+      <button id="open-help" type="button" class="icon-button" aria-label="Справка" title="Справка"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-9v.2"/></svg></button>
+    </div>
+  </header>
+  <nav id="mode-tabs" class="mode-tabs" aria-label="Режим тренировки">
+    <button id="tab-tonal" class="active" type="button" aria-pressed="true" aria-controls="tonal-screen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16V6l11-2v10M8 9l11-2"/><ellipse cx="5.5" cy="17.5" rx="2.5" ry="2"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="2"/></svg>Тональный слух</button>
+    <button id="tab-interval" type="button" aria-pressed="false" aria-controls="interval-screen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h6m6-8h6M7 13l10-4m-3-1 3 1-1 3"/></svg>Интервальный слух</button>
+  </nav>
+  <main>
+    <section id="tonal-screen" aria-label="Тональный слух">
+      <div class="practice-heading"><h2>Подбери мелодию</h2>
+        <label class="level-select"><span>Уровень</span><select id="level" aria-label="Уровень сложности"><option value="3">Начальный · 3 ноты</option><option value="5">Средний · 5 нот</option><option value="7">Сложный · 7 нот</option></select></label>
+      </div>
+      <div class="play-field"><button id="play-melody" type="button" class="play-button" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke-linejoin="round"/></svg><span>Слушать мелодию</span></button></div>
+      <div class="reference-actions">
+        <button id="reference-note" type="button" class="quiet-button" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4l8 3v4l-8-3"/><ellipse cx="7" cy="17" rx="3" ry="2.5"/></svg><span>Опорная нота До</span></button>
+        <button id="hint-note" type="button" class="quiet-button" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15a6 6 0 1 1 7 0l-.6 2H9zM10 20h4"/></svg><span>Первая нота</span></button>
+      </div>
+      <p id="hint-text" class="hint-text" hidden></p>
+      <section class="keyboard-panel"><div class="section-heading"><h3>Пианино</h3><span>До₄ — До₅</span></div>
+        <div id="piano" class="piano" role="group" aria-label="Клавиатура от До четвёртой октавы научной нотации до До пятой"></div>
+      </section>
+      <section class="response-panel"><div class="section-heading"><h3>Твой ответ</h3><span id="answer-count" aria-live="off">0 / 3</span></div>
+        <div id="answer-slots" class="answer-slots" aria-label="Введённые ноты"></div>
+        <div class="edit-actions">
+          <button id="delete-note" type="button" class="text-button" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-7-7zM11 9l5 6m0-6-5 6"/></svg><span>Удалить</span></button>
+          <button id="clear-answer" type="button" class="text-button" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg><span>Очистить</span></button>
+        </div>
+        <div class="submit-actions">
+          <button id="play-answer" type="button" class="secondary-button" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3z"/></svg><span>Послушать мой ответ</span></button>
+          <button id="check-melody" type="button" class="check-button" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Проверить ответ</span></button>
+        </div>
+        <div id="melody-result" class="result" aria-live="polite" hidden></div>
+        <button id="next-melody" type="button" class="next-button" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span>Следующая мелодия</span></button>
+      </section>
+    </section>
+    <section id="interval-screen" aria-label="Интервальный слух" hidden>
+      <div class="practice-heading"><h2>Определи интервал</h2></div>
+      <div class="interval-settings">
+        <label class="level-select"><span>Набор интервалов</span>
+          <select id="interval-preset"><option value="basic">Начальный</option><option value="intermediate">Средний</option><option value="full">Полный</option><option value="custom">Свой набор</option></select>
+        </label>
+        <details id="interval-settings-details">
+          <summary>Выбрать интервалы <span id="interval-filter-count"></span></summary>
+          <div id="interval-filters" role="group" aria-label="Интервалы для тренировки"></div>
+        </details>
+      </div>
+      <div class="play-field"><button id="play-interval" type="button" class="play-button" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke-linejoin="round"/></svg><span>Слушать интервал</span></button></div>
+      <div class="reference-actions"><button id="play-harmonic" type="button" class="quiet-button" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16V6l11-2v10M8 9l11-2"/><ellipse cx="5.5" cy="17.5" rx="2.5" ry="2"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="2"/></svg><span>Сыграть ноты вместе</span></button></div>
+      <section class="response-panel interval-panel">
+        <div class="section-heading"><h3>Твой ответ</h3></div>
+        <p class="section-description">Какой интервал ты услышал?</p>
+        <div id="interval-options" class="interval-options" role="group" aria-label="Выбери интервал"></div>
+        <button id="check-interval" type="button" class="check-button" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Проверить ответ</span></button>
+        <div id="interval-result" class="result" aria-live="polite" hidden></div>
+        <button id="next-interval" type="button" class="next-button" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span>Следующий интервал</span></button>
+      </section>
+    </section>
+    <section id="stats-screen" class="aux-screen" hidden>
+      <button id="close-stats" type="button" class="back-button" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>К тренировке</span></button>
+      <h2>Статистика</h2>
+      <div class="stat-grid"><section class="stat-card"><h3>Тональный слух</h3>
+<dl><div><dt>Завершено</dt><dd id="tonal-total">0</dd></div><div><dt>Без ошибок</dt><dd id="tonal-perfect">0</dd></div><div><dt>С ошибкой</dt><dd id="tonal-wrong">0</dd></div><div><dt>Точность по нотам</dt><dd id="tonal-accuracy">0%</dd></div></dl></section><section class="stat-card"><h3>Интервальный слух</h3>
+<dl><div><dt>Завершено</dt><dd id="interval-total">0</dd></div><div><dt>Верных ответов</dt><dd id="interval-correct">0</dd></div><div><dt>С ошибкой</dt><dd id="interval-wrong">0</dd></div><div><dt>Точность по интервалам</dt><dd id="interval-accuracy">0%</dd></div></dl></section></div>
+    </section>
+    <section id="help-screen" class="aux-screen" hidden>
+      <button id="close-help" type="button" class="back-button" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>К тренировке</span></button>
+      <h2>Справка</h2>
+      <article class="help-card"><h3>Тональный слух</h3><p>Прослушай мелодию и повтори её на пианино. Опорное До поможет сориентироваться, а подсказка откроет первую ноту. Проверка учитывает высоту и порядок нот.</p>
+      <h3>Интервальный слух</h3><p>Выбери готовый набор или отметь интервалы для тренировки. Прослушай пару и определи расстояние между нотами. Кнопка «Сыграть ноты вместе» воспроизводит созвучие. Если выбраны один или два интервала, к вариантам ответа добавляются близкие по звучанию интервалы.</p></article>
+      <article class="help-card"><h3>Обозначения интервалов</h3><dl id="interval-glossary" class="glossary"></dl></article>
+    </section>
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+</div>
+</body>
+</html>

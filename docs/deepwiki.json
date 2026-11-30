@@ -1,0 +1,36 @@
+{
+  "endpoint": "https://mcp.deepwiki.com/mcp",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "ask_question",
+      "arguments": {
+        "repoName": "google/ExoPlayer",
+        "question": "For an Android app that only plays short sounds in a foreground Activity and has no media service, where does the ExoPlayer demo stop and release playback when the app goes to the background? Give a two-sentence answer citing the relevant source file and lifecycle methods. Distinguish onPause and onStop on API 23 versus 24+."
+      }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "_meta": {
+        "fastmcp": {
+          "wrap_result": true
+        }
+      },
+      "content": [
+        {
+          "text": "In `demos/main/src/main/java/com/google/android/exoplayer2/demo/PlayerActivity.java`, the demo pauses the player view and calls `releasePlayer()` from `onPause()` on API 23 and lower; on API 24+, it does so from `onStop()`. \n\n## Notes\nThis is the demo Activity’s lifecycle handling; it releases the player rather than keeping playback running in a media service. \n\nWiki pages you might want to explore:\n- [Media Playback (google/ExoPlayer)](/wiki/google/ExoPlayer#2.2)\n- [Ad Integration (google/ExoPlayer)](/wiki/google/ExoPlayer#3.2)\n- [Usage Examples (google/ExoPlayer)](/wiki/google/ExoPlayer#6)\n\nView this search on DeepWiki: https://deepwiki.com/search/7b99150e-7e65-4dde-9ab7-2d6646433333\n",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "result": "In `demos/main/src/main/java/com/google/android/exoplayer2/demo/PlayerActivity.java`, the demo pauses the player view and calls `releasePlayer()` from `onPause()` on API 23 and lower; on API 24+, it does so from `onStop()`. \n\n## Notes\nThis is the demo Activity’s lifecycle handling; it releases the player rather than keeping playback running in a media service. \n\nWiki pages you might want to explore:\n- [Media Playback (google/ExoPlayer)](/wiki/google/ExoPlayer#2.2)\n- [Ad Integration (google/ExoPlayer)](/wiki/google/ExoPlayer#3.2)\n- [Usage Examples (google/ExoPlayer)](/wiki/google/ExoPlayer#6)\n\nView this search on DeepWiki: https://deepwiki.com/search/7b99150e-7e65-4dde-9ab7-2d6646433333\n"
+      }
+    }
+  }
+}
