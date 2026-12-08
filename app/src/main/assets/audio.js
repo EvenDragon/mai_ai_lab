@@ -2,6 +2,8 @@
   "use strict";
 
   const buffers = new Map();
+  // Match the playback level of the selected upright-piano audition.
+  const previewGain = 1.57;
   let context;
   let output;
   let timer;
@@ -24,11 +26,14 @@
   function pianoBuffer(pitch) {
     if (!buffers.has(pitch)) {
       const pcm = atob(window.PianoSamples[pitch]);
-      const buffer = context.createBuffer(1, pcm.length / 2, 22050);
-      const samples = buffer.getChannelData(0);
-      for (let i = 0; i < samples.length; i++) {
-        const bits = pcm.charCodeAt(2 * i) | (pcm.charCodeAt(2 * i + 1) << 8);
-        samples[i] = (bits < 32768 ? bits : bits - 65536) / 32768;
+      const buffer = context.createBuffer(2, pcm.length / 4, 48000);
+      for (let channel = 0; channel < 2; channel++) {
+        const samples = buffer.getChannelData(channel);
+        for (let i = 0; i < samples.length; i++) {
+          const offset = 4 * i + 2 * channel;
+          const bits = pcm.charCodeAt(offset) | (pcm.charCodeAt(offset + 1) << 8);
+          samples[i] = ((bits << 16 >> 16) / 32768) * previewGain;
+        }
       }
       buffers.set(pitch, buffer);
     }
@@ -70,7 +75,10 @@
     const step = together ? 0 : 0.52;
     const hold = together || pitches.length === 1 ? 0.82 : 0.39;
     const start = context.currentTime + 0.025;
-    const volume = together ? 0.64 / Math.sqrt(pitches.length) : 0.64;
+    // Two copies of the same sampled note add coherently in a unison.
+    const voices = together ? pitches.length : 1;
+    const divisor = pitches[0] === pitches[1] ? voices : Math.sqrt(voices);
+    const volume = 0.64 / divisor;
     pitches.forEach((pitch, index) => {
       const release = index === pitches.length - 1 || together ? 0.32 : 0.16;
       strike(pitch, start + index * step, hold, release, volume);
